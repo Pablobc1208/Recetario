@@ -6,9 +6,14 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 $titulo = $titulo ?? 'Recetario';
 $paginaActual = $paginaActual ?? '';
+
+// Se lee la cookie aquí, en el servidor, para que la página llegue ya pintada con el tema correcto y no haya un parpadeo al cargar
+$temaOscuro = ($_COOKIE['tema'] ?? '') === 'oscuro';
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<!-- data-bs-theme="dark" activa el modo oscuro de Bootstrap y el nuestro (CSS/dark.css).
+     cc--darkmode pone también en oscuro el banner de cookies. -->
+<html lang="es" data-bs-theme="<?= $temaOscuro ? 'dark' : 'light' ?>" <?= $temaOscuro ? ' class="cc--darkmode"' : '' ?>>
 
 <head>
     <meta charset="UTF-8">
@@ -21,6 +26,8 @@ $paginaActual = $paginaActual ?? '';
     <!-- Estilos del gestor de cookies (Vanilla Cookie Consent) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.1.0/dist/cookieconsent.css">
     <link rel="stylesheet" href="../CSS/style.css">
+    <!-- Modo oscuro (#23): va después de style.css para poder cambiar sus colores -->
+    <link rel="stylesheet" href="../CSS/dark.css">
 </head>
 
 <body>

@@ -24,8 +24,8 @@ $enlaces = [
                     <!-- «Mis recetas» solo aparece con sesión iniciada (#48) -->
                     <li class="nav-item">
                         <a class="nav-link <?= $paginaActual === 'mis_recetas' ? 'active' : '' ?>"
-                            <?= $paginaActual === 'mis_recetas' ? 'aria-current="page"' : '' ?>
-                            href="mis_recetas.php">Mis recetas</a>
+                            <?= $paginaActual === 'mis_recetas' ? 'aria-current="page"' : '' ?> href="mis_recetas.php">Mis
+                            recetas</a>
                     </li>
                     <li class="nav-item"><span class="nav-link">Hola,
                             <?= htmlspecialchars($_SESSION['usuario'], ENT_QUOTES, 'UTF-8') ?></span></li>
@@ -40,7 +40,17 @@ $enlaces = [
                             href="registro.php">Registrarse</a>
                     </li>
                 <?php endif; ?>
+                <!-- Botón para cambiar entre modo claro y oscuro.
+                     $temaOscuro viene de header.php, que lee la cookie del tema. -->
+                <li class="nav-item d-flex align-items-center">
+                    <button type="button" id="boton-tema" class="btn btn-outline-light btn-sm boton-tema"
+                        aria-pressed="<?= $temaOscuro ? 'true' : 'false' ?>">
+                        <?= $temaOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro' ?>
+                    </button>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
+
+<script src="../JS/tema.js"></script>

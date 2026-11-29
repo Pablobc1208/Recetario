@@ -1,11 +1,12 @@
 // Gestor de consentimiento de cookies (CMP).
 // El RGPD obliga a pedir permiso antes de guardar cookies que no sean
-// estrictamente necesarias, así que la de la vista del listado espera al "sí".
+// estrictamente necesarias, así que las de preferencias (vista del listado y tema) esperan al "sí".
 
 /**
  * Configuración del banner y del panel de preferencias.
  * - necesarias: la sesión de PHP y la propia cookie del gestor. No se pueden desactivar.
- * - preferencias: la vista del listado (cuadrícula o lista) de JS/cookies.js.
+ * - preferencias: la vista del listado (cuadrícula o lista) de JS/cookies.js
+ *   y el tema claro u oscuro de JS/tema.js (#23).
  */
 const configuracionCookies = {
     // Si el usuario rechaza o quita el permiso, la librería borra estas cookies
@@ -17,7 +18,8 @@ const configuracionCookies = {
         preferencias: {
             autoClear: {
                 cookies: [
-                    { name: 'vista_listado' }
+                    { name: 'vista_listado' },
+                    { name: 'tema' }
                 ]
             }
         }
@@ -39,7 +41,7 @@ const configuracionCookies = {
             es: {
                 consentModal: {
                     title: 'Usamos cookies',
-                    description: 'El Recetario usa una cookie necesaria para mantener tu sesión y, si nos das permiso, otra para recordar cómo prefieres ver el listado de recetas.',
+                    description: 'El Recetario usa una cookie necesaria para mantener tu sesión y, si nos das permiso, otras para recordar cómo prefieres ver el listado de recetas y si usas el modo oscuro.',
                     acceptAllBtn: 'Aceptar todas',
                     acceptNecessaryBtn: 'Solo las necesarias',
                     showPreferencesBtn: 'Configurar'
@@ -77,7 +79,7 @@ const configuracionCookies = {
                         },
                         {
                             title: 'Cookies de preferencias',
-                            description: 'Recuerdan cómo quieres ver el listado de recetas (cuadrícula o lista).',
+                            description: 'Recuerdan cómo quieres ver el listado de recetas (cuadrícula o lista) y si prefieres el modo claro u oscuro.',
                             linkedCategory: 'preferencias',
                             cookieTable: {
                                 headers: {
@@ -89,6 +91,11 @@ const configuracionCookies = {
                                     {
                                         name: 'vista_listado',
                                         description: 'Vista elegida en el listado de recetas.',
+                                        duration: 'Hasta el 31 de diciembre del año que viene'
+                                    },
+                                    {
+                                        name: 'tema',
+                                        description: 'Tema elegido: modo claro u oscuro.',
                                         duration: 'Hasta el 31 de diciembre del año que viene'
                                     }
                                 ]
