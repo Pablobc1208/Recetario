@@ -297,7 +297,10 @@ button:focus,
     transform: scale(0.99);
 }
 
-.card-img-top {
+/* Todas las fotos de las tarjetas miden lo mismo (#28). Se pone ".card" delante para que
+   gane a ".contenido img { height: auto }", que tiene más especificidad que ".card-img-top" solo. */
+.card .card-img-top {
+    width: 100%;
     height: 200px;
     object-fit: cover;
     /* recorta la imagen sin deformarla */
@@ -379,6 +382,23 @@ button:focus,
     margin-bottom: 1.5rem;
     border-radius: var(--radio);
     object-fit: cover;
+}
+
+/* Vídeo y audio de la receta (#28): ocupan el ancho de la columna sin salirse. */
+.receta-multimedia video,
+.receta-multimedia audio {
+    display: block;
+    width: 100%;
+}
+
+.receta-multimedia video {
+    height: auto;
+    border-radius: var(--radio);
+}
+
+.receta-multimedia figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
 }
 
 /* Calculadora de raciones (#18). */
@@ -632,6 +652,96 @@ button:focus,
 .animacion-pasos figcaption {
     margin-top: 0.5rem;
     font-size: 0.9rem;
+}
+
+/* Galería de fotos de la página de inicio (#28): se ven 3 fotos en fila (las que tienen
+   la clase "activa") y las flechas quedan encima, a los lados. */
+.galeria {
+    position: relative;
+}
+
+.galeria-fotos {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.galeria-foto {
+    display: none;
+    margin: 0;
+}
+
+.galeria-foto.activa {
+    display: block;
+    flex: 1;
+}
+
+.galeria-foto img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.galeria-foto figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Flechas redondas encima de las fotos, centradas en vertical.
+   Llevan ".contenido .galeria" delante para ganar a ".contenido button:not(.btn, ...)",
+   que les pondría el estilo de los botones de formulario. */
+.contenido .galeria .galeria-flecha {
+    position: absolute;
+    top: 180px;
+    transform: translateY(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 85%);
+    color: var(--color-principal);
+    font-size: 1.25rem;
+    box-shadow: var(--sombra);
+}
+
+.contenido .galeria .galeria-flecha:hover,
+.contenido .galeria .galeria-flecha:focus-visible {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+}
+
+/* Al pulsar se hunde un poco, sin perder el centrado (translateY). */
+.contenido .galeria .galeria-flecha:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.galeria-anterior {
+    left: -0.75rem;
+}
+
+.galeria-siguiente {
+    right: -0.75rem;
+}
+
+/* En el móvil no caben 3 fotos: solo se ve la primera de las tres. */
+@media (max-width: 767px) {
+    .galeria-foto.activa {
+        display: none;
+    }
+
+    .galeria-foto.activa.primera {
+        display: block;
+    }
+
+    .galeria-anterior {
+        left: 0.5rem;
+    }
+
+    .galeria-siguiente {
+        right: 0.5rem;
+    }
 }
 
 /* ===== 12. Pie ===== */

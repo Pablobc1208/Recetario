@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS recetas (
     instrucciones TEXT NOT NULL,
     tiempo_minutos INT NOT NULL,
     imagen VARCHAR(255) DEFAULT NULL,
+    -- Vídeo y audio (#28): ruta SIN extensión; receta.php añade .webm/.mp4 y .ogg/.mp3.
+    video VARCHAR(255) DEFAULT NULL,
+    audio VARCHAR(255) DEFAULT NULL,
     id_categoria INT NOT NULL,
     id_usuario INT NOT NULL,
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -61,10 +64,10 @@ INSERT INTO categorias (nombre) VALUES
 ('Postres'),
 ('Entrantes');
 
-INSERT INTO recetas (titulo, descripcion, instrucciones, tiempo_minutos, imagen, id_categoria, id_usuario) VALUES
-('Tortilla de patatas', 'La clásica tortilla española, jugosa por dentro.', 'Freír las patatas, batir los huevos, mezclar y cuajar en la sartén.', 40, NULL, 1, 1),
-('Bizcocho', 'Bizcocho esponjoso para el desayuno o la merienda.', 'Batir los huevos con el azúcar, añadir la harina y hornear 35 min a 180 ºC.', 50, NULL, 2, 2),
-('Gazpacho', 'Sopa fría de tomate, ideal para el verano.', 'Triturar el tomate, el pepino y el pimiento con el aceite, la sal y el vinagre. Enfriar antes de servir.', 15, NULL, 3, 1);
+INSERT INTO recetas (titulo, descripcion, instrucciones, tiempo_minutos, imagen, video, audio, id_categoria, id_usuario) VALUES
+('Tortilla de patatas', 'La clásica tortilla española, jugosa por dentro.', 'Freír las patatas, batir los huevos, mezclar y cuajar en la sartén.', 40, '../docs/img/tortilla.webp', '../docs/img/tortilla', NULL, 1, 1),
+('Bizcocho', 'Bizcocho esponjoso para el desayuno o la merienda.', 'Batir los huevos con el azúcar, añadir la harina y hornear 35 min a 180 ºC.', 50, '../docs/img/bizcocho.webp', NULL, NULL, 2, 2),
+('Gazpacho', 'Sopa fría de tomate, ideal para el verano.', 'Triturar el tomate, el pepino y el pimiento con el aceite, la sal y el vinagre. Enfriar antes de servir.', 15, '../docs/img/gazpacho.webp', NULL, '../docs/img/audio_gazpacho', 3, 1);
 
 INSERT INTO ingredientes (nombre) VALUES
 ('Patata'), ('Huevo'), ('Aceite de oliva'), ('Harina'), ('Azúcar'),

@@ -45,18 +45,8 @@ require_once __DIR__ . '/header.php';
     <?php endif; ?>
 </section>
 
-<!-- gif -->
+<!-- 3. Últimas recetas publicadas -->
 <section class="mb-5">
-    <h2>Cocinar paso a paso</h2>
-    <figure class="animacion-pasos">
-        <img src="../docs/img/pasos-receta.webp" class="img-fluid" width="480" height="320" loading="lazy"
-            alt="Animación de los pasos de una receta: 1, preparar los ingredientes; 2, cortarlos; 3, cocinarlos en la sartén; 4, servir el plato.">
-        <figcaption>Preparar, cortar, cocinar y servir: así de fácil es seguir una receta del Recetario.</figcaption>
-    </figure>
-</section>
-
-<!-- 4. Últimas recetas publicadas -->
-<section>
     <h2>Últimas recetas</h2>
 
     <?php if ($error): ?>
@@ -70,7 +60,10 @@ require_once __DIR__ . '/header.php';
                     <article class="card h-100">
                         <?php if ($receta['imagen']): ?>
                             <img src="<?= htmlspecialchars($receta['imagen'], ENT_QUOTES, 'UTF-8') ?>" class="card-img-top"
-                                alt="<?= htmlspecialchars($receta['titulo'], ENT_QUOTES, 'UTF-8') ?>">
+                                alt="<?= htmlspecialchars($receta['titulo'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
+                        <?php else: ?>
+                            <!-- Receta sin foto: icono de la sopa (#28) -->
+                            <img src="../docs/img/sin-foto.svg" class="card-img-top" alt="Receta sin foto" loading="lazy">
                         <?php endif; ?>
                         <div class="card-body">
                             <h3 class="card-title h5">
@@ -100,4 +93,52 @@ require_once __DIR__ . '/header.php';
     <?php endif; ?>
 </section>
 
+<!-- 4. Galería: se ven 3 fotos y con las flechas se pasa a la siguiente (#28). JS/galeria.js -->
+<section class="mb-5">
+    <h2>Galería</h2>
+    <div class="galeria">
+        <div class="galeria-fotos">
+            <figure class="galeria-foto activa primera">
+                <img src="../docs/img/galeria/receta1.webp" width="600" height="800" loading="lazy"
+                    alt="Espaguetis con marisco y aceitunas en un plato hondo sobre un mantel de cuadros azules.">
+                <figcaption>Espaguetis con marisco</figcaption>
+            </figure>
+            <figure class="galeria-foto activa">
+                <img src="../docs/img/galeria/receta2.webp" width="600" height="800" loading="lazy"
+                    alt="Plato de alubias rojas guisadas con arroz, junto a la olla todavía en el fuego.">
+                <figcaption>Alubias rojas con arroz</figcaption>
+            </figure>
+            <figure class="galeria-foto activa">
+                <img src="../docs/img/galeria/receta3.webp" width="600" height="800" loading="lazy"
+                    alt="Tortitas apiladas en un plato con cuchillo y tenedor.">
+                <figcaption>Tortitas para el desayuno</figcaption>
+            </figure>
+            <figure class="galeria-foto">
+                <img src="../docs/img/galeria/receta4.webp" width="600" height="800" loading="lazy"
+                    alt="Ensalada con huevo poché, queso feta, aguacate y picatostes.">
+                <figcaption>Ensalada con huevo poché</figcaption>
+            </figure>
+            <figure class="galeria-foto">
+                <img src="../docs/img/galeria/receta5.webp" width="600" height="800" loading="lazy"
+                    alt="Pisto en torre con salsa de tomate, emplatado por un cocinero.">
+                <figcaption>Pisto emplatado en torre</figcaption>
+            </figure>
+        </div>
+        <button type="button" id="galeria-anterior" class="galeria-flecha galeria-anterior" aria-label="Foto anterior">&#10094;</button>
+        <button type="button" id="galeria-siguiente" class="galeria-flecha galeria-siguiente" aria-label="Foto siguiente">&#10095;</button>
+    </div>
+</section>
+
+<!-- 5. Animación de los pasos, centrada al final de la página -->
+<section class="mb-5 text-center">
+    <h2>Cocinar paso a paso</h2>
+    <figure class="animacion-pasos mx-auto">
+        <img src="../docs/img/pasos-receta.webp" class="img-fluid" width="480" height="320" loading="lazy"
+            alt="Animación de los pasos de una receta: 1, preparar los ingredientes; 2, cortarlos; 3, cocinarlos en la sartén; 4, servir el plato.">
+        <figcaption>Preparar, cortar, cocinar y servir: así de fácil es seguir una receta del Recetario.</figcaption>
+    </figure>
+</section>
+
+
+<script defer src="../JS/galeria.js"></script>
 <?php require_once __DIR__ . '/footer.php'; ?>

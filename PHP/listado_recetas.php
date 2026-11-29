@@ -166,7 +166,10 @@ require_once __DIR__ . '/header.php';
                 <article class="card h-100">
                     <?php if ($receta['imagen']): ?>
                         <img src="<?= htmlspecialchars($receta['imagen'], ENT_QUOTES, 'UTF-8') ?>" class="card-img-top"
-                            alt="<?= htmlspecialchars($receta['titulo'], ENT_QUOTES, 'UTF-8') ?>">
+                            alt="<?= htmlspecialchars($receta['titulo'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
+                    <?php else: ?>
+                        <!-- Receta sin foto: icono de la sopa (#28) -->
+                        <img src="../docs/img/sin-foto.svg" class="card-img-top" alt="Receta sin foto" loading="lazy">
                     <?php endif; ?>
                     <div class="card-body">
                         <h2 class="card-title h5">

@@ -18,7 +18,7 @@ if (!$id || $id < 1) {
     try {
         // 2. Buscar la receta con su categoría y su autor.
         $stmt = $pdo->prepare('SELECT r.id_receta, r.titulo, r.descripcion, r.instrucciones, r.tiempo_minutos, r.imagen,
-                                      r.id_usuario, c.nombre AS categoria, u.nombre_usuario AS autor
+                                      r.video, r.audio, r.id_usuario, c.nombre AS categoria, u.nombre_usuario AS autor
                                FROM recetas r
                                JOIN categorias c ON c.id_categoria = r.id_categoria
                                JOIN usuarios u ON u.id_usuario = r.id_usuario
@@ -74,6 +74,36 @@ require_once __DIR__ . '/header.php';
             <?php if ($receta['imagen']): ?>
                 <img src="<?= htmlspecialchars($receta['imagen'], ENT_QUOTES, 'UTF-8') ?>"
                     alt="<?= htmlspecialchars($receta['titulo'], ENT_QUOTES, 'UTF-8') ?>">
+            <?php else: ?>
+                <!-- Receta sin foto: icono de la sopa (#28) -->
+                <img src="../docs/img/sin-foto.svg" alt="Receta sin foto">
+            <?php endif; ?>
+
+            <!-- Vídeo y audio de la receta (#28): dos formatos para que funcione en todos los navegadores. -->
+            <?php if ($receta['video']): ?>
+                <?php $video = htmlspecialchars($receta['video'], ENT_QUOTES, 'UTF-8'); ?>
+                <figure class="receta-multimedia">
+                    <!-- poster: la foto de la receta se ve antes de darle al play -->
+                    <video controls preload="metadata" width="1280" height="720"
+                        <?php if ($receta['imagen']): ?>poster="<?= htmlspecialchars($receta['imagen'], ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?>>
+                        <source src="<?= $video ?>.webm" type="video/webm">
+                        <source src="<?= $video ?>.mp4" type="video/mp4">
+                        Tu navegador no puede reproducir el vídeo. <a href="<?= $video ?>.mp4">Descárgalo aquí</a>.
+                    </video>
+                    <figcaption>Vídeo: así se prepara la receta.</figcaption>
+                </figure>
+            <?php endif; ?>
+
+            <?php if ($receta['audio']): ?>
+                <?php $audio = htmlspecialchars($receta['audio'], ENT_QUOTES, 'UTF-8'); ?>
+                <figure class="receta-multimedia">
+                    <audio controls preload="metadata">
+                        <source src="<?= $audio ?>.ogg" type="audio/ogg">
+                        <source src="<?= $audio ?>.mp3" type="audio/mpeg">
+                        Tu navegador no puede reproducir el audio. <a href="<?= $audio ?>.mp3">Descárgalo aquí</a>.
+                    </audio>
+                    <figcaption>Audio: escucha la receta mientras cocinas.</figcaption>
+                </figure>
             <?php endif; ?>
 
             <?php if ($esAutor): ?>
