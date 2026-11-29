@@ -9,7 +9,7 @@
     --color-error-fondo: #3b1d1d;
     --sombra: 0 2px 8px rgb(0 0 0 / 40%);
     --sombra-hover: 0 6px 16px rgb(0 0 0 / 55%);
-
+ 
     /* Colores propios del modo oscuro.
        --color-claro (blanco) no se cambia: el texto del menú y de los botones sigue en blanco. */
     --oscuro-superficie: #292524;
@@ -18,7 +18,7 @@
     /* rojo claro: los títulos y enlaces se leen bien sobre fondo oscuro */
     --oscuro-pie: #0f0d0c;
 }
-
+ 
 /* ===== 2. Títulos y enlaces en rojo claro ===== */
 [data-bs-theme="dark"] h1,
 [data-bs-theme="dark"] h2,
@@ -27,32 +27,32 @@
 [data-bs-theme="dark"] .cantidad {
     color: var(--oscuro-acento);
 }
-
+ 
 [data-bs-theme="dark"] .contenido a:not(.btn) {
     color: var(--oscuro-acento);
 }
-
+ 
 /* El hover de los enlaces se aclara en vez de oscurecerse. */
 [data-bs-theme="dark"] .contenido a:not(.btn):hover,
 [data-bs-theme="dark"] .contenido a:not(.btn):focus {
     color: var(--color-secundario);
 }
-
+ 
 /* ===== 3. Botones con borde: el texto en rojo claro (al pasar el ratón, fondo rojo y texto blanco) ===== */
 [data-bs-theme="dark"] .btn-outline-primary {
     --bs-btn-color: var(--oscuro-acento);
 }
-
+ 
 /* Enlace «Cancelar» con aspecto de botón. */
 [data-bs-theme="dark"] .contenido a.btn-cancelar:not(.btn) {
     color: var(--oscuro-acento);
 }
-
+ 
 [data-bs-theme="dark"] .contenido a.btn-cancelar:not(.btn):hover,
 [data-bs-theme="dark"] .contenido a.btn-cancelar:not(.btn):focus {
     color: var(--color-claro);
 }
-
+ 
 /* ===== 4. Recuadros en gris oscuro (en modo claro son blancos) ===== */
 [data-bs-theme="dark"] .contenido>ul:not(.aviso),
 [data-bs-theme="dark"] .receta-detalle>ul:not(.aviso),
@@ -60,7 +60,7 @@
 [data-bs-theme="dark"] .formulario-sesion {
     background-color: var(--oscuro-superficie);
 }
-
+ 
 /* Campos de formulario sin clases de Bootstrap. */
 [data-bs-theme="dark"] .contenido input[type="text"]:not(.form-control),
 [data-bs-theme="dark"] .contenido input[type="number"]:not(.form-control),
@@ -70,43 +70,43 @@
 [data-bs-theme="dark"] .contenido textarea:not(.form-control) {
     background-color: var(--oscuro-superficie);
 }
-
+ 
 /* Tarjetas de receta: se cambian las variables de Bootstrap de la tarjeta y de su lista. */
 [data-bs-theme="dark"] .card {
     --bs-card-bg: var(--oscuro-superficie);
     --bs-list-group-bg: var(--oscuro-superficie);
 }
-
+ 
 /* Esfera del temporizador (#30). */
 [data-bs-theme="dark"] .temporizador-svg .cuerpo {
     fill: var(--oscuro-superficie);
 }
-
+ 
 /* ===== 5. Pie ===== */
 [data-bs-theme="dark"] .pie {
     background-color: var(--oscuro-pie);
 }
-
+ 
 /* ===== 6. Botón del menú para cambiar de tema y transición suave ===== */
 .boton-tema {
     white-space: nowrap;
     /* el texto del botón no se parte en dos líneas */
 }
-
+ 
 /* Los colores cambian poco a poco al pasar de un tema a otro. */
 body {
     transition: background-color var(--transicion), color var(--transicion);
 }
-
-/* Móvil: en el menú desplegable el botón va debajo de los enlaces. */
-@media (max-width: 767px) {
+ 
+/* Móvil y tablet: en el menú desplegable el botón va debajo de los enlaces. */
+@media (max-width: 991px) {
     .boton-tema {
         margin: 0.5rem 0;
     }
 }
-
-/* Tablet y escritorio: el botón se separa un poco de los enlaces. */
-@media (min-width: 768px) {
+ 
+/* Escritorio (menú en una fila): el botón se separa un poco de los enlaces. */
+@media (min-width: 992px) {
     .boton-tema {
         margin-left: 0.75rem;
     }

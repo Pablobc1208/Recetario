@@ -6,7 +6,7 @@ $enlaces = [
     'nueva' => ['url' => 'formulario_receta.php', 'texto' => 'Nueva receta'],
 ];
 ?>
-<nav class="navbar navbar-expand-md navegacion">
+<nav class="navbar navbar-expand-lg navegacion">
     <div class="container">
         <a class="navbar-brand logo" href="index.php">Recetario</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
