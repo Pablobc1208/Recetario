@@ -42,10 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare('SELECT nombre_usuario, email FROM usuarios WHERE nombre_usuario = ? OR email = ?');
         $stmt->execute([$nombreUsuario, $emailValido]);
         foreach ($stmt->fetchAll() as $existente) {
-            if ($existente['nombre_usuario'] === $nombreUsuario) {
+            // strtolower: la base de datos no distingue mayúsculas, así que «Ana» y «ana» son el mismo nombre.
+            if (strtolower($existente['nombre_usuario']) === strtolower($nombreUsuario)) {
                 $errores[] = 'Ese nombre de usuario ya está en uso.';
             }
-            if ($existente['email'] === $emailValido) {
+            if (strtolower($existente['email']) === strtolower($emailValido)) {
                 $errores[] = 'Ya hay una cuenta con ese email.';
             }
         }

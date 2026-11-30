@@ -109,4 +109,7 @@ const configuracionCookies = {
 };
 
 // Arranca el gestor: la primera vez muestra el banner y luego recuerda la elección.
-window.CookieConsent.run(configuracionCookies);
+// Si la librería no ha cargado (por ejemplo, sin conexión al CDN), no se hace nada.
+if (window.CookieConsent) {
+    window.CookieConsent.run(configuracionCookies);
+}

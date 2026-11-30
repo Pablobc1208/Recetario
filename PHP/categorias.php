@@ -22,7 +22,10 @@ require_once __DIR__ . '/header.php';
 ?>
 <h1>Categorías</h1>
 
-<p><a href="categoria_nueva.php">Añadir categoría</a></p>
+<?php if (isset($_SESSION['id_usuario'])): ?>
+    <!-- Solo con sesión iniciada: categoria_nueva.php exige login -->
+    <p><a href="categoria_nueva.php" class="btn btn-primary">Añadir categoría</a></p>
+<?php endif; ?>
 
 <?php if ($error): ?>
     <p class="alert alert-danger" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>

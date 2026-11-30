@@ -3,6 +3,8 @@
 $enlaces = [
     'inicio' => ['url' => 'index.php', 'texto' => 'Inicio'],
     'recetas' => ['url' => 'listado_recetas.php', 'texto' => 'Recetas'],
+    'categorias' => ['url' => 'categorias.php', 'texto' => 'Categorías'],
+    'ingredientes' => ['url' => 'ingredientes.php', 'texto' => 'Ingredientes'],
     'nueva' => ['url' => 'formulario_receta.php', 'texto' => 'Nueva receta'],
 ];
 ?>
