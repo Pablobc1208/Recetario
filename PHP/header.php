@@ -17,6 +17,11 @@ $temaOscuro = ($_COOKIE['tema'] ?? '') === 'oscuro';
 
 <head>
     <meta charset="UTF-8">
+    <?php if (isset($baseHref)): ?>
+        <!-- Panel admin (#56): la URL es index.php/adminrapa, así que el navegador cree que está
+             en la carpeta «index.php/». <base> hace que las rutas relativas partan de PHP/. -->
+        <base href="<?= $baseHref ?>">
+    <?php endif; ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($titulo) ?> | Recetario</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">

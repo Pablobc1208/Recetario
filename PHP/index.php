@@ -1,5 +1,18 @@
 <?php
 // Página de inicio: bienvenida, accesos rápidos y las últimas recetas publicadas.
+
+// Lo que va en la URL detrás de index.php llega en $_SERVER['PATH_INFO'].
+$ruta = $_SERVER['PATH_INFO'] ?? '';
+if ($ruta === '/adminrapa') {
+    $desdeIndex = true; // admin.php comprueba esta variable para no abrirse directamente
+    require __DIR__ . '/admin.php';
+    exit;
+} elseif ($ruta !== '') {
+    // Cualquier otra cosa detrás de index.php (index.php/loquesea) vuelve al inicio normal.
+    header('Location: ../index.php');
+    exit;
+}
+
 require_once __DIR__ . '/conexion.php';
 
 $ultimas = [];
@@ -124,8 +137,10 @@ require_once __DIR__ . '/header.php';
                 <figcaption>Pisto emplatado en torre</figcaption>
             </figure>
         </div>
-        <button type="button" id="galeria-anterior" class="galeria-flecha galeria-anterior" aria-label="Foto anterior">&#10094;</button>
-        <button type="button" id="galeria-siguiente" class="galeria-flecha galeria-siguiente" aria-label="Foto siguiente">&#10095;</button>
+        <button type="button" id="galeria-anterior" class="galeria-flecha galeria-anterior"
+            aria-label="Foto anterior">&#10094;</button>
+        <button type="button" id="galeria-siguiente" class="galeria-flecha galeria-siguiente"
+            aria-label="Foto siguiente">&#10095;</button>
     </div>
 </section>
 
