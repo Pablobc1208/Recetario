@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS recetario CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE recetario;
 
@@ -7,6 +8,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
     nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     contrasena VARCHAR(255) NOT NULL,
+    -- Tipo de cuenta. Todas las cuentas nuevas son 'usuario'.
+    rol ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario',
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
