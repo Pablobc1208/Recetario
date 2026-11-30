@@ -11,11 +11,11 @@
 const RACIONES_BASE = 4;
 
 /**
- * Redondea un número a dos decimales y lo escribe con coma (1.5 → "1,5").
+ * Redondea un número a dos decimales (1.555 → "1.56"). Usa punto decimal, igual que PHP al pintar la receta.
  * @param {number} numero
  * @returns {string}
  */
-const formatear = (numero) => String(Math.round(numero * 100) / 100).replace('.', ',');
+const formatear = (numero) => String(Math.round(numero * 100) / 100);
 
 class CalculadoraRaciones {
     /**

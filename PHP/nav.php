@@ -21,7 +21,7 @@ $enlaces = [
                     </li>
                 <?php endforeach; ?>
                 <?php if (isset($_SESSION['usuario'])): ?>
-                    <!-- «Mis recetas» solo aparece con sesión iniciada (#48) -->
+                    <!-- «Mis recetas» solo aparece con sesión iniciada -->
                     <li class="nav-item">
                         <a class="nav-link <?= $paginaActual === 'mis_recetas' ? 'active' : '' ?>"
                             <?= $paginaActual === 'mis_recetas' ? 'aria-current="page"' : '' ?> href="mis_recetas.php">Mis

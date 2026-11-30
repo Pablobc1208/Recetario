@@ -65,7 +65,8 @@ require_once __DIR__ . '/header.php';
     <?php if ($error): ?>
         <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
     <?php elseif (count($ultimas) === 0): ?>
-        <p>Todavía no hay recetas. <a href="formulario_receta.php">Publica la primera</a>.</p>
+        <p>Todavía no hay recetas.</p>
+        <a href="formulario_receta.php" class="btn btn-primary">Publica la primera</a>
     <?php else: ?>
         <div class="row g-4">
             <?php foreach ($ultimas as $receta): ?>

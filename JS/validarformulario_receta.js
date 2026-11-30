@@ -41,8 +41,8 @@ formulario.addEventListener('submit', function (event) {
     }
 
     const tiempo = document.querySelector('#tiempo_minutos');
-    if (!patronTiempo.test(tiempo.value.trim())) {
-        mostrarError(tiempo, 'Indica los minutos con un número entero mayor que 0.');
+    if (!patronTiempo.test(tiempo.value.trim()) || Number(tiempo.value) > 1440) {
+        mostrarError(tiempo, 'Indica los minutos con un número entero entre 1 y 1440.');
         hayErrores = true;
     }
 

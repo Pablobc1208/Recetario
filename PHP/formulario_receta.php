@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tiempoMinutos = is_string($_POST['tiempo_minutos'] ?? null) ? trim($_POST['tiempo_minutos']) : '';   // texto, para volver a mostrarlo si hay errores
     $instrucciones = is_string($_POST['instrucciones'] ?? null) ? trim($_POST['instrucciones']) : '';
     $idCategoria = filter_input(INPUT_POST, 'id_categoria', FILTER_VALIDATE_INT);
-    $tiempoValido = filter_input(INPUT_POST, 'tiempo_minutos', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $tiempoValido = filter_input(INPUT_POST, 'tiempo_minutos', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 1440]]);
 
     // Los ingredientes llegan como tres listas paralelas: nombre, cantidad y unidad.
     $nombres = $_POST['ing_nombre'] ?? [];
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = 'La descripción es obligatoria y no puede pasar de 255 caracteres.';
     }
     if (!$tiempoValido) {
-        $errores[] = 'El tiempo de preparación debe ser un número entero de minutos mayor que 0.';
+        $errores[] = 'El tiempo de preparación debe ser un número entero de minutos entre 1 y 1440 (un día).';
     }
     if ($instrucciones === '') {
         $errores[] = 'Escribe los pasos de preparación.';
@@ -199,7 +199,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'tipo' => 'exito',
                     'texto' => "La receta «{$tituloReceta}» se ha creado correctamente.",
                 ];
-                header('Location: formulario_receta.php');
+                // Se lleva al usuario a la receta que acaba de crear.
+                header('Location: receta.php?id=' . $idReceta);
                 exit;
             }
         } catch (PDOException $e) {
@@ -248,7 +249,7 @@ require_once __DIR__ . '/header.php';
             value="<?= htmlspecialchars($descripcion, ENT_QUOTES, 'UTF-8') ?>">
 
         <label for="tiempo_minutos">Tiempo de preparación (minutos) *</label>
-        <input type="number" id="tiempo_minutos" name="tiempo_minutos" min="1" step="1" required placeholder="Ej.: 40"
+        <input type="number" id="tiempo_minutos" name="tiempo_minutos" min="1" max="1440" step="1" required placeholder="Ej.: 40"
             value="<?= htmlspecialchars($tiempoMinutos, ENT_QUOTES, 'UTF-8') ?>">
 
         <label for="id_categoria">Categoría *</label>
