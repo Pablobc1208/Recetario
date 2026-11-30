@@ -3,8 +3,6 @@
 $enlaces = [
     'inicio' => ['url' => 'index.php', 'texto' => 'Inicio'],
     'recetas' => ['url' => 'listado_recetas.php', 'texto' => 'Recetas'],
-    'categorias' => ['url' => 'categorias.php', 'texto' => 'Categorías'],
-    'ingredientes' => ['url' => 'ingredientes.php', 'texto' => 'Ingredientes'],
     'nueva' => ['url' => 'formulario_receta.php', 'texto' => 'Nueva receta'],
 ];
 ?>
@@ -23,7 +21,7 @@ $enlaces = [
                     </li>
                 <?php endforeach; ?>
                 <?php if (isset($_SESSION['usuario'])): ?>
-                    <!-- «Mis recetas» solo aparece con sesión iniciada (#48) -->
+                    <!-- «Mis recetas» solo aparece con sesión iniciada -->
                     <li class="nav-item">
                         <a class="nav-link <?= $paginaActual === 'mis_recetas' ? 'active' : '' ?>"
                             <?= $paginaActual === 'mis_recetas' ? 'aria-current="page"' : '' ?> href="mis_recetas.php">Mis

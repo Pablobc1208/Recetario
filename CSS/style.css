@@ -544,11 +544,12 @@ button:focus,
     background-color: var(--color-claro);
 }
  
-/* Bootstrap pone la leyenda flotando a todo el ancho: se devuelve a su sitio. */
+/* El título de cada bloque va dentro del recuadro, encima de los campos (no cortando el borde). */
 .contenido legend {
-    float: none;
-    width: auto;
-    padding: 0 0.5rem;
+    float: left;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0;
     font-family: var(--fuente-titulos);
     font-size: 1.25rem;
     color: var(--color-principal);
