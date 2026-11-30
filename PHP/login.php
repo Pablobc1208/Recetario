@@ -25,12 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errores)) {
         try {
             // Busca al usuario con una consulta preparada.
-            $stmt = $pdo->prepare('SELECT id_usuario, nombre_usuario, contrasena FROM usuarios WHERE nombre_usuario = ?');
+            $stmt = $pdo->prepare('SELECT id_usuario, nombre_usuario, contrasena, rol FROM usuarios WHERE nombre_usuario = ?');
             $stmt->execute([$nombreUsuario]);
             $usuario = $stmt->fetch();
 
             // password_verify compara la contraseña escrita con el hash guardado.
-            if ($usuario !== false && password_verify($contrasena, $usuario['contrasena'])) {
+            // Las cuentas de administrador no entran por aquí, solo por index.php/adminrapa (#56).
+            if ($usuario !== false && password_verify($contrasena, $usuario['contrasena']) && $usuario['rol'] !== 'admin') {
                 session_regenerate_id(true); // nuevo id de sesión al entrar
                 $_SESSION['id_usuario'] = $usuario['id_usuario'];
                 $_SESSION['usuario'] = $usuario['nombre_usuario'];
