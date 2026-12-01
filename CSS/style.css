@@ -1,0 +1,910 @@
+:root {
+    --color-principal: #c0392b;
+    /* rojo tomate: botones, enlaces activos */
+    --color-principal-oscuro: #962d22;
+    /* rojo más oscuro: hover de botones */
+    --color-secundario: #e67e22;
+    /* naranja: detalles y hover */
+    --color-fondo: #fdf8f2;
+    /* crema: fondo de la página */
+    --color-texto: #2d2a26;
+    /* casi negro: texto */
+    --color-claro: #fff;
+    --color-borde: #e8ddd0;
+    /* beige: bordes de tarjetas y campos */
+    --color-error: #dc3545;
+    /* rojo de error (el mismo que Bootstrap) */
+    --color-error-fondo: #fdecea;
+    --fuente-titulos: 'Lora', georgia, serif;
+    --fuente-texto: 'Open Sans', arial, sans-serif;
+    --radio: 0.5rem;
+    /* esquinas redondeadas */
+    --sombra: 0 2px 8px rgb(0 0 0 / 8%);
+    --sombra-hover: 0 6px 16px rgb(0 0 0 / 14%);
+    --transicion: 0.2s ease;
+}
+ 
+/* ===== 2. Base ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+}
+ 
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulos);
+    color: var(--color-principal);
+}
+ 
+h1 {
+    margin-bottom: 1rem;
+}
+ 
+h2 {
+    margin-top: 1.5rem;
+}
+ 
+.contenido {
+    flex: 1;
+    /* empuja el pie hacia abajo */
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+ 
+.btn {
+    transition: color var(--transicion), background-color var(--transicion),
+        border-color var(--transicion), box-shadow var(--transicion), transform var(--transicion);
+}
+ 
+/* recuadro de cuando pulsas tab */
+a:focus,
+button:focus,
+.btn:focus {
+    outline: 3px solid var(--color-texto);
+    /* recuadro oscuro de 3 px */
+    box-shadow: none;
+    /* quito la sombra azul de Bootstrap */
+}
+ 
+.navegacion a:focus,
+.navegacion button:focus,
+.pie a:focus,
+.pie button:focus {
+    outline: 3px solid var(--color-claro);
+    box-shadow: none;
+}
+ 
+/* los botones se hunden un poco */
+.btn:active,
+.contenido button:active {
+    transform: scale(0.97);
+}
+ 
+/* los enlaces se hacen mas claritos */
+.contenido a:active {
+    opacity: 0.7;
+}
+ 
+/* avisos deslizantes */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+ 
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+ 
+/* ===== 3. Cabecera y navegación ===== */
+.navegacion {
+    background-color: var(--color-principal);
+}
+ 
+.navegacion .logo {
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    color: var(--color-claro);
+}
+ 
+.navegacion .logo:hover,
+.navegacion .logo:focus {
+    color: var(--color-claro);
+}
+ 
+.navegacion .nav-link {
+    color: var(--color-claro);
+    border-bottom: 2px solid transparent;
+    /* Cada enlace en una sola línea («Nueva receta», «Iniciar sesión»...) */
+    white-space: nowrap;
+    transition: border-color var(--transicion), color var(--transicion);
+}
+ 
+.navegacion .nav-link:hover,
+.navegacion .nav-link:focus,
+.navegacion .nav-link.active {
+    color: var(--color-claro);
+    border-bottom-color: var(--color-secundario);
+}
+ 
+.navegacion .navbar-toggler {
+    border-color: var(--color-claro);
+}
+ 
+.navegacion .navbar-toggler-icon {
+    filter: invert(1);
+    /* icono blanco sobre fondo rojo */
+}
+ 
+/* ===== 4. Botones =====
+   Bootstrap usa variables propias (--bs-btn-...) en cada botón: cambiándolas,
+   .btn-primary y .btn-outline-primary toman los colores de la guía. */
+.btn-primary {
+    --bs-btn-bg: var(--color-principal);
+    --bs-btn-border-color: var(--color-principal);
+    --bs-btn-hover-bg: var(--color-principal-oscuro);
+    --bs-btn-hover-border-color: var(--color-principal-oscuro);
+    --bs-btn-active-bg: var(--color-principal-oscuro);
+    --bs-btn-active-border-color: var(--color-principal-oscuro);
+}
+ 
+.btn-outline-primary {
+    --bs-btn-color: var(--color-principal);
+    --bs-btn-border-color: var(--color-principal);
+    --bs-btn-hover-bg: var(--color-principal);
+    --bs-btn-hover-border-color: var(--color-principal);
+    --bs-btn-active-bg: var(--color-principal);
+    --bs-btn-active-border-color: var(--color-principal);
+}
+ 
+/* Botones de formulario sin clases de Bootstrap (formularios de receta, categorías...).
+   Se excluyen los de Bootstrap (.btn) y el botón del menú móvil. */
+.contenido button:not(.btn, .navbar-toggler) {
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-principal);
+    border-radius: var(--radio);
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+ 
+/* Botón desactivado. Va antes de los :hover para respetar el orden de especificidad. */
+.contenido button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+ 
+/* Clase reutilizable: botón secundario (fondo transparente y borde del color principal).
+   La usan «Añadir ingrediente», «Quitar» y «Eliminar». */
+.contenido .btn-secundario,
+.contenido #btn-anadir,
+.contenido .btn-quitar,
+.contenido .form-eliminar button {
+    background-color: transparent;
+    color: var(--color-principal);
+}
+ 
+/* Separación del botón «Añadir ingrediente» (#17). Va antes de los :hover por especificidad. */
+.contenido #btn-anadir {
+    margin-top: 0.25rem;
+}
+ 
+.contenido button:not(.btn, .navbar-toggler):hover,
+.contenido button:not(.btn, .navbar-toggler):focus-visible {
+    border-color: var(--color-principal-oscuro);
+    background-color: var(--color-principal-oscuro);
+}
+ 
+.contenido .btn-secundario:hover,
+.contenido #btn-anadir:hover,
+.contenido .btn-quitar:hover,
+.contenido .form-eliminar button:hover {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+}
+ 
+/* ===== 5. Enlaces, imágenes y listas ===== */
+.contenido a:not(.btn) {
+    color: var(--color-principal);
+    text-decoration-color: var(--color-secundario);
+    transition: color var(--transicion);
+}
+ 
+.contenido a:not(.btn):hover,
+.contenido a:not(.btn):focus {
+    color: var(--color-principal-oscuro);
+}
+ 
+/* Las imágenes nunca se salen de su contenedor. */
+.contenido img {
+    max-width: 100%;
+    height: auto;
+}
+ 
+/* Listas sueltas de la página (categorías, ingredientes, ingredientes de una receta).
+   .receta-detalle es la columna de la receta en receta.php (#30). */
+.contenido>ul:not(.aviso),
+.receta-detalle>ul:not(.aviso) {
+    padding: 1rem 1rem 1rem 2.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-claro);
+}
+ 
+.contenido>ul:not(.aviso) li,
+.receta-detalle>ul:not(.aviso) li {
+    padding: 0.25rem 0;
+}
+ 
+/* ===== 6. Mensajes y avisos ===== */
+.mensaje {
+    margin-bottom: 1.5rem;
+    animation: aparecer 0.4s;
+    /* el aviso se desliza */
+}
+ 
+/* Lista de errores que muestran los formularios al enviarse con datos incorrectos. */
+.aviso {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radio);
+    list-style: none;
+}
+ 
+.aviso-error {
+    border-left: 4px solid var(--color-error);
+    background-color: var(--color-error-fondo);
+    color: var(--color-texto);
+}
+ 
+/* Errores de validación en el navegador (JS/validarformulario_receta.js, #16). */
+.campo-invalido {
+    border: 2px solid var(--color-error) !important;
+}
+ 
+.error-campo {
+    display: block;
+    color: var(--color-error);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+ 
+/* ===== 7. Tarjetas de receta (inicio, listado y mis recetas) ===== */
+.card {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    overflow: hidden;
+    /* la imagen respeta las esquinas redondeadas */
+    box-shadow: var(--sombra);
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+ 
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-hover);
+}
+ 
+/* al pulsar la tarjeta se encoge un poco */
+.card:active {
+    transform: scale(0.99);
+}
+ 
+/* Todas las fotos de las tarjetas miden lo mismo (#28). Se pone ".card" delante para que
+   gane a ".contenido img { height: auto }", que tiene más especificidad que ".card-img-top" solo. */
+.card .card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* recorta la imagen sin deformarla */
+}
+ 
+.contenido .card-title a:not(.btn) {
+    text-decoration: none;
+}
+ 
+.contenido .card-title a:not(.btn):hover {
+    text-decoration: underline;
+}
+ 
+/* Botones del final de un formulario puestos en fila (Guardar + Cancelar en editar receta). */
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+ 
+/* Enlace «Cancelar» con el mismo aspecto que un botón secundario del formulario. */
+.contenido a.btn-cancelar:not(.btn) {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-principal);
+    border-radius: var(--radio);
+    background-color: transparent;
+    color: var(--color-principal);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transicion), color var(--transicion);
+}
+ 
+.contenido a.btn-cancelar:not(.btn):hover,
+.contenido a.btn-cancelar:not(.btn):focus {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+}
+ 
+/* Botones de editar y eliminar dentro de la tarjeta (mis recetas). */
+.card .form-eliminar {
+    display: inline-block;
+    margin-left: 0.75rem;
+}
+ 
+/* «Eliminar» de la tarjeta alineado con «Editar»: sin el margen de arriba de los
+   botones de formulario y sin ocupar todo el ancho en móvil. */
+.contenido .card .form-eliminar button {
+    width: auto;
+    margin-top: 0;
+}
+ 
+/* ===== 8. Listado: filtros y vista en lista (#19) ===== */
+#selector-vista span {
+    margin-right: 0.5rem;
+}
+ 
+#selector-vista .btn.active {
+    border-color: var(--color-principal);
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+}
+ 
+/* Vista en lista: una receta por fila.
+   flex-basis 100% gana a los anchos de las columnas de Bootstrap (col-md-6, col-lg-4). */
+.vista-lista>div {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}
+ 
+/* ===== 9. Detalle de receta ===== */
+/* La imagen de la receta (dentro de la columna .receta-detalle, #30). */
+.receta-detalle>img {
+    display: block;
+    max-height: 400px;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radio);
+    object-fit: cover;
+}
+ 
+/* Vídeo y audio de la receta (#28): ocupan el ancho de la columna sin salirse. */
+.receta-multimedia video,
+.receta-multimedia audio {
+    display: block;
+    width: 100%;
+}
+ 
+.receta-multimedia video {
+    height: auto;
+    border-radius: var(--radio);
+}
+ 
+.receta-multimedia figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+ 
+/* Calculadora de raciones (#18). */
+#raciones {
+    display: inline-block;
+    width: 5rem;
+    margin: 0 0.5rem;
+}
+ 
+/* Las cantidades que recalcula JS/raciones.js se resaltan. */
+.cantidad {
+    font-weight: 700;
+    color: var(--color-principal);
+}
+ 
+/* Botón «Eliminar receta» en el detalle. */
+.receta-detalle>.form-eliminar {
+    margin-bottom: 1.5rem;
+}
+ 
+/* wl dibujo sale de Figma pero los colores se ponen aqui con las variables de la guia */
+.temporizador {
+    max-width: 260px;
+    margin: 0 auto 1.5rem;
+    /* centrado en su columna */
+    text-align: center;
+}
+ 
+.temporizador-boton {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    font-weight: 600;
+}
+ 
+.temporizador-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+ 
+.temporizador-svg .pulsador,
+.temporizador-svg .marcas {
+    fill: var(--color-texto);
+}
+ 
+/* el pulsador de arriba baja un poco al pasar el raton */
+.temporizador-svg .pulsador {
+    transition: transform var(--transicion);
+}
+ 
+.temporizador-svg .cuerpo {
+    fill: var(--color-claro);
+    stroke: var(--color-texto);
+    stroke-width: 4;
+}
+ 
+.temporizador-svg .pista,
+.temporizador-svg .progreso {
+    fill: none;
+    stroke-width: 14;
+}
+ 
+.temporizador-svg .pista {
+    stroke: var(--color-borde);
+}
+ 
+/* JS/temporizador.js cambia stroke-dashoffset cada segundo y la transición lo suaviza. */
+.temporizador-svg .progreso {
+    stroke: var(--color-principal);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+}
+ 
+.temporizador-svg .boton-centro {
+    fill: var(--color-principal);
+    transition: fill var(--transicion);
+}
+ 
+.temporizador-svg .icono-play,
+.temporizador-svg .icono-pausa {
+    fill: var(--color-claro);
+}
+ 
+/* Parado se ve «play»; en marcha se ve «pausa». */
+.temporizador-svg .icono-pausa,
+.temporizador.en-marcha .icono-play {
+    display: none;
+}
+ 
+.temporizador.en-marcha .icono-pausa {
+    display: inline;
+}
+ 
+.temporizador-boton:hover .pulsador,
+.temporizador-boton:focus .pulsador {
+    transform: translateY(4px);
+}
+ 
+.temporizador-boton:hover .boton-centro,
+.temporizador-boton:focus .boton-centro {
+    fill: var(--color-principal-oscuro);
+}
+ 
+.temporizador-tiempo {
+    margin: 0.5rem 0;
+    font-family: var(--fuente-titulos);
+    font-size: 2rem;
+    font-weight: 700;
+}
+ 
+/* cuando se acaba el tiempo el temporizador vibra 5 veces */
+@keyframes vibrar {
+ 
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+ 
+    25% {
+        transform: rotate(-4deg);
+    }
+ 
+    75% {
+        transform: rotate(4deg);
+    }
+}
+ 
+.temporizador.terminado .temporizador-svg {
+    animation: vibrar 0.3s ease-in-out 5;
+}
+ 
+/* ===== 10. Formularios ===== */
+/* Bloques del formulario de receta (1. Datos, 2. Ingredientes, 3. Preparación). */
+.contenido fieldset {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-claro);
+}
+ 
+/* El título de cada bloque va dentro del recuadro, encima de los campos (no cortando el borde). */
+.contenido legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    color: var(--color-principal);
+}
+ 
+.contenido form label {
+    display: block;
+    margin: 0.75rem 0 0.25rem;
+    font-weight: 600;
+}
+ 
+/* Campos sin clases de Bootstrap: se les da el mismo aspecto que .form-control.
+   Los que ya tienen .form-control o .form-select (login, filtros) no se tocan. */
+.contenido input[type="text"]:not(.form-control),
+.contenido input[type="number"]:not(.form-control),
+.contenido input[type="email"]:not(.form-control),
+.contenido input[type="password"]:not(.form-control),
+.contenido select:not(.form-select),
+.contenido textarea:not(.form-control) {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-claro);
+    color: var(--color-texto);
+    font: inherit;
+}
+ 
+/* Al entrar en un campo se marca con el color de la guía (también en los de Bootstrap). */
+.contenido input:focus,
+.contenido select:focus,
+.contenido textarea:focus {
+    border-color: var(--color-secundario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(230 126 34 / 25%);
+}
+ 
+/* El botón de guardar se separa del último bloque. */
+.contenido form>button[type="submit"] {
+    margin-top: 0.5rem;
+}
+ 
+/* Páginas de login y registro: todo el bloque centrado y más grande.
+   .pagina-sesion envuelve el título, los errores, el formulario y el enlace de abajo. */
+.pagina-sesion {
+    max-width: 34rem;
+    margin: 1.5rem auto;
+    text-align: center;
+}
+ 
+.formulario-sesion {
+    padding: 2rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-claro);
+    box-shadow: var(--sombra);
+    text-align: left;
+    /* los campos y sus etiquetas, alineados a la izquierda */
+}
+ 
+.formulario-sesion .form-label {
+    font-size: 1.05rem;
+}
+ 
+.formulario-sesion .form-control {
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+}
+ 
+/* Botón «Entrar» / «Registrarme»: ocupa todo el ancho y es más grande. */
+.formulario-sesion .btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+}
+ 
+.pagina-sesion .alert {
+    text-align: left;
+}
+ 
+/* ===== 11. Filas de ingredientes (#17) =====
+   En móvil cada campo va debajo del anterior. En pantallas medianas se colocan
+   en una cuadrícula (ver media queries al final). */
+.fila-ingrediente {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--color-borde);
+}
+ 
+.contenido .fila-ingrediente .btn-quitar {
+    margin-top: 0.75rem;
+}
+ 
+/* Animación de los pasos de una receta en la página de inicio (#27, Álvaro). */
+.animacion-pasos {
+    max-width: 480px;
+}
+ 
+.animacion-pasos img {
+    border-radius: 16px;
+}
+ 
+.animacion-pasos figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+ 
+/* Galería de fotos de la página de inicio (#28): se ven 3 fotos en fila (las que tienen
+   la clase "activa") y las flechas quedan encima, a los lados. */
+.galeria {
+    position: relative;
+}
+ 
+.galeria-fotos {
+    display: flex;
+    gap: 1.5rem;
+}
+ 
+.galeria-foto {
+    display: none;
+    margin: 0;
+}
+ 
+.galeria-foto.activa {
+    display: block;
+    flex: 1;
+}
+ 
+.galeria-foto img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+ 
+.galeria-foto figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+ 
+/* Flechas redondas encima de las fotos, centradas en vertical.
+   Llevan ".contenido .galeria" delante para ganar a ".contenido button:not(.btn, ...)",
+   que les pondría el estilo de los botones de formulario. */
+.contenido .galeria .galeria-flecha {
+    position: absolute;
+    top: 180px;
+    transform: translateY(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 85%);
+    color: var(--color-principal);
+    font-size: 1.25rem;
+    box-shadow: var(--sombra);
+}
+ 
+.contenido .galeria .galeria-flecha:hover,
+.contenido .galeria .galeria-flecha:focus-visible {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+}
+ 
+/* Al pulsar se hunde un poco, sin perder el centrado (translateY). */
+.contenido .galeria .galeria-flecha:active {
+    transform: translateY(-50%) scale(0.92);
+}
+ 
+.galeria-anterior {
+    left: -0.75rem;
+}
+ 
+.galeria-siguiente {
+    right: -0.75rem;
+}
+ 
+/* En el móvil no caben 3 fotos: solo se ve la primera de las tres. */
+@media (max-width: 767px) {
+    .galeria-foto.activa {
+        display: none;
+    }
+ 
+    .galeria-foto.activa.primera {
+        display: block;
+    }
+ 
+    .galeria-anterior {
+        left: 0.5rem;
+    }
+ 
+    .galeria-siguiente {
+        right: 0.5rem;
+    }
+}
+ 
+/* ===== 12. Pie ===== */
+.pie {
+    background-color: var(--color-texto);
+    color: var(--color-claro);
+    text-align: center;
+    padding: 1rem 0;
+}
+ 
+.pie p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+ 
+/* ===== 13. Media queries: móvil (hasta 767px) ===== */
+@media (max-width: 767px) {
+    .contenido {
+        padding-top: 1rem;
+    }
+ 
+    h1 {
+        font-size: 1.75rem;
+    }
+ 
+    /* En móvil los botones de formulario ocupan todo el ancho: son más fáciles de pulsar. */
+    .contenido form>button[type="submit"],
+    #btn-anadir,
+    .fila-ingrediente .btn-quitar {
+        width: 100%;
+    }
+ 
+    .contenido fieldset {
+        padding: 0.75rem 1rem 1rem;
+    }
+ 
+    .formulario-sesion {
+        padding: 1.25rem;
+    }
+ 
+    .pagina-sesion {
+        margin-top: 0.5rem;
+    }
+}
+ 
+/* Menú: en móvil y tablet (hasta 991px) los enlaces van en el desplegable
+   de la hamburguesa (navbar-expand-lg en nav.php), así que no se aprietan. */
+@media (max-width: 991px) {
+    .navegacion .nav-link {
+        padding-left: 0.5rem;
+    }
+}
+ 
+/* ===== 14. Media queries: tablet y escritorio (desde 768px) ===== */
+@media (min-width: 768px) {
+ 
+    /* Fila de ingrediente en cuadrícula: los títulos arriba y los campos debajo.
+       Columnas: nombre | cantidad | unidad | botón Quitar.
+       Se usa :nth-of-type para que los mensajes de error (<span>) no descoloquen los campos. */
+    .fila-ingrediente {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr auto;
+        column-gap: 1rem;
+        align-items: end;
+    }
+ 
+    .fila-ingrediente label {
+        margin-top: 0;
+    }
+ 
+    .fila-ingrediente label:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+ 
+    .fila-ingrediente input:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+ 
+    .fila-ingrediente label:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+ 
+    .fila-ingrediente input:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+ 
+    .fila-ingrediente label:nth-of-type(3) {
+        grid-column: 3;
+        grid-row: 1;
+    }
+ 
+    .fila-ingrediente select {
+        grid-column: 3;
+        grid-row: 2;
+    }
+ 
+    .contenido .fila-ingrediente .btn-quitar {
+        grid-column: 4;
+        grid-row: 2;
+        margin-top: 0;
+    }
+ 
+    /* Cada mensaje de error va justo debajo de su campo (JS lo inserta detrás del campo). */
+    .fila-ingrediente input:nth-of-type(1)+.error-campo {
+        grid-column: 1;
+        grid-row: 3;
+    }
+ 
+    .fila-ingrediente input:nth-of-type(2)+.error-campo {
+        grid-column: 2;
+        grid-row: 3;
+    }
+ 
+    .fila-ingrediente select:nth-of-type(1)+.error-campo {
+        grid-column: 3;
+        grid-row: 3;
+    }
+ 
+    /* Vista en lista: la tarjeta pasa a horizontal, con la imagen a la izquierda,
+       el texto en el centro y los datos (categoría, tiempo, autor) a la derecha. */
+    .vista-lista .card {
+        flex-direction: row;
+    }
+ 
+    .vista-lista .card-img-top {
+        width: 220px;
+        height: auto;
+        min-height: 100%;
+    }
+ 
+    .vista-lista .card-body {
+        flex: 1;
+    }
+ 
+    .vista-lista .list-group {
+        width: 230px;
+        border-left: 1px solid var(--color-borde);
+    }
+ 
+    /* El efecto de subir al pasar el ratón no queda bien con tarjetas tan anchas. */
+    .vista-lista .card:hover {
+        transform: none;
+    }
+}
+ 
+/* Escritorio (desde 992px): formularios y detalle con un ancho cómodo de lectura. */
+@media (min-width: 992px) {
+ 
+    .contenido form#form-receta,
+    .contenido>p,
+    .contenido>ul:not(.aviso),
+    .contenido>img {
+        max-width: 850px;
+    }
+ 
+    h1 {
+        font-size: 2.5rem;
+    }
+}
